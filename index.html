@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkers Game - Premium Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Slide 1: Game Mode Selection -->
+    <div class="slide active" id="modeSlide">
+        <div class="slide-container">
+            <div class="logo">🏁</div>
+            <h1 class="title">Premium Checkers</h1>
+            <p class="subtitle">Choose Your Game Mode</p>
+            <div class="mode-buttons">
+                <button class="mode-btn" data-mode="friend">
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-text">Play with Friend</span>
+                    <span class="mode-desc">Challenge a friend locally</span>
+                </button>
+                <button class="mode-btn" data-mode="computer">
+                    <span class="mode-icon">🤖</span>
+                    <span class="mode-text">Play with Computer</span>
+                    <span class="mode-desc">Test your skills against AI</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Player 1 Profile Setup -->
+    <div class="slide" id="player1Slide">
+        <div class="slide-container">
+            <h2 class="slide-title">Player 1 Setup</h2>
+            <div class="profile-form">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="player1Name" class="form-input" placeholder="Enter your name" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label>Choose Your Avatar</label>
+                    <div class="emoji-grid" id="player1Emoji">
+                        <button class="emoji-btn" data-emoji="😎">😎</button>
+                        <button class="emoji-btn" data-emoji="🤴">🤴</button>
+                        <button class="emoji-btn" data-emoji="👑">👑</button>
+                        <button class="emoji-btn" data-emoji="🦁">🦁</button>
+                        <button class="emoji-btn" data-emoji="🔥">🔥</button>
+                        <button class="emoji-btn" data-emoji="⭐">⭐</button>
+                        <button class="emoji-btn" data-emoji="🎮">🎮</button>
+                        <button class="emoji-btn" data-emoji="🚀">🚀</button>
+                        <button class="emoji-btn" data-emoji="💪">💪</button>
+                        <button class="emoji-btn" data-emoji="🏆">🏆</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Choose Your Color</label>
+                    <div class="color-grid" id="player1Color">
+                        <button class="color-btn" data-color="#ef4444" style="background: #ef4444;"></button>
+                        <button class="color-btn" data-color="#3b82f6" style="background: #3b82f6;"></button>
+                        <button class="color-btn" data-color="#a855f7" style="background: #a855f7;"></button>
+                        <button class="color-btn" data-color="#22c55e" style="background: #22c55e;"></button>
+                        <button class="color-btn" data-color="#f97316" style="background: #f97316;"></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Your Status Message</label>
+                    <input type="text" id="player1Message" class="form-input" placeholder="Ready to win!" maxlength="50">
+                </div>
+                <button class="continue-btn" id="player1Continue">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Player 2 Profile Setup -->
+    <div class="slide" id="player2Slide">
+        <div class="slide-container">
+            <h2 class="slide-title" id="player2Title">Player 2 Setup</h2>
+            <div class="profile-form" id="player2Form">
+                <div class="form-group">
+                    <label id="player2NameLabel">Your Name</label>
+                    <input type="text" id="player2Name" class="form-input" placeholder="Enter your name" maxlength="20">
+                </div>
+                <div class="form-group" id="player2EmojiGroup">
+                    <label>Choose Your Avatar</label>
+                    <div class="emoji-grid" id="player2Emoji">
+                        <button class="emoji-btn" data-emoji="😎">😎</button>
+                        <button class="emoji-btn" data-emoji="🤴">🤴</button>
+                        <button class="emoji-btn" data-emoji="👑">👑</button>
+                        <button class="emoji-btn" data-emoji="🦁">🦁</button>
+                        <button class="emoji-btn" data-emoji="🔥">🔥</button>
+                        <button class="emoji-btn" data-emoji="⭐">⭐</button>
+                        <button class="emoji-btn" data-emoji="🎮">🎮</button>
+                        <button class="emoji-btn" data-emoji="🚀">🚀</button>
+                        <button class="emoji-btn" data-emoji="💪">💪</button>
+                        <button class="emoji-btn" data-emoji="🏆">🏆</button>
+                    </div>
+                </div>
+                <div class="form-group" id="player2ColorGroup">
+                    <label>Choose Your Color</label>
+                    <div class="color-grid" id="player2Color">
+                        <button class="color-btn" data-color="#ef4444" style="background: #ef4444;"></button>
+                        <button class="color-btn" data-color="#3b82f6" style="background: #3b82f6;"></button>
+                        <button class="color-btn" data-color="#a855f7" style="background: #a855f7;"></button>
+                        <button class="color-btn" data-color="#22c55e" style="background: #22c55e;"></button>
+                        <button class="color-btn" data-color="#f97316" style="background: #f97316;"></button>
+                    </div>
+                </div>
+                <div class="form-group" id="player2MessageGroup">
+                    <label>Your Status Message</label>
+                    <input type="text" id="player2Message" class="form-input" placeholder="Let's play!" maxlength="50">
+                </div>
+                <div class="form-group" id="aiDifficultyGroup" style="display: none;">
+                    <label>AI Difficulty</label>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+                <button class="continue-btn" id="player2Continue">Start Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Game Board -->
+    <div class="slide" id="gameSlide">
+        <div class="game-container">
+            <!-- Player 2 Profile (Top) -->
+            <div class="player-profile player2-profile" id="player2Profile">
+                <div class="profile-avatar" id="player2Avatar">😎</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="player2DisplayName">Player 2</div>
+                    <div class="profile-message" id="player2DisplayMessage">Ready to play!</div>
+                </div>
+                <div class="profile-score">
+                    <div class="score-label">Pieces</div>
+                    <div class="score-value" id="player2Score">12</div>
+                </div>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-main">
+                <!-- Checkers Board -->
+                <div class="board-wrapper">
+                    <div class="turn-indicator" id="turnIndicator">Player 1's Turn</div>
+                    <div class="board" id="board"></div>
+                    <div class="game-status" id="gameStatus"></div>
+                </div>
+
+                <!-- Chat Section -->
+                <div class="chat-section" id="chatSection">
+                    <div class="chat-header">
+                        <span>💬 Chat</span>
+                        <button class="chat-toggle" id="chatToggle">▼</button>
+                    </div>
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Type a message..." maxlength="100">
+                        <button class="chat-send" id="chatSend">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player 1 Profile (Bottom) -->
+            <div class="player-profile player1-profile active-turn" id="player1Profile">
+                <div class="profile-avatar" id="player1Avatar">😎</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="player1DisplayName">Player 1</div>
+                    <div class="profile-message" id="player1DisplayMessage">Let's win!</div>
+                </div>
+                <div class="profile-score">
+                    <div class="score-label">Pieces</div>
+                    <div class="score-value" id="player1Score">12</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🏆</div>
+            <h2 class="modal-title" id="modalTitle">Victory!</h2>
+            <p class="modal-message" id="modalMessage">Player 1 wins!</p>
+            <div class="modal-stats" id="modalStats"></div>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="playAgain">Play Again</button>
+                <button class="modal-btn secondary" id="mainMenu">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
